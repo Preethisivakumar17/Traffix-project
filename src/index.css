@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Scrollbar Styles */
+
+/* For Webkit-based browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a2e; /* Matches the dark background */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #4a5568; /* A subtle, darker gray */
+  border-radius: 10px;
+  border: 2px solid #1a1a2e; /* Creates a padding effect */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #718096; /* Lighter on hover */
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* For Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: #4a5568 #1a1a2e; /* thumb color track color */
+}
+
+/* --- nav-item effect for dashboard cards --- */
+.nav-item {
+  color: white;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.nav-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+.nav-item:hover::before {
+  left: 100%;
+}
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.animate-bounce-slow {
+  animation: bounce 2.5s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+/* Floating Emergency Icons */
+.floating-icons {
+  position: fixed;
+  top: 120px;
+  left: 0;
+  width: 100vw;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  pointer-events: none;
+}
+.floating-icon {
+  font-size: 2.5rem;
+  animation: floatIcon 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px #00d4ff88);
+}
+.floating-icon:nth-child(2) { animation-delay: 1s; }
+.floating-icon:nth-child(3) { animation-delay: 2s; }
+.floating-icon:nth-child(4) { animation-delay: 3s; }
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-32px) scale(1.1); }
+}
+
+/* Hero Section */
+.hero-section {}
+.hero-image-container {}
+.hero-image {}
+.hero-text {}
+.main-title {}
+.title-char {
+  display: inline-block;
+  animation: titleBounce 1.8s infinite;
+}
+.title-char:nth-child(2) { animation-delay: 0.1s; }
+.title-char:nth-child(3) { animation-delay: 0.2s; }
+.title-char:nth-child(4) { animation-delay: 0.3s; }
+.title-char:nth-child(5) { animation-delay: 0.4s; }
+.title-char:nth-child(6) { animation-delay: 0.5s; }
+.title-char:nth-child(7) { animation-delay: 0.6s; }
+@keyframes titleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px) scale(1.08); }
+}
+.title-underline {
+  animation: underlineGrow 1s ease-in-out;
+}
+@keyframes underlineGrow {
+  0% { width: 0; }
+  100% { width: 6rem; }
+}
+
+/* Get Started Button */
+.get-started-btn { position: relative; overflow: hidden; }
+.get-started-btn .btn-glow {
+  background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, transparent 70%);
+  z-index: 0;
+  animation: btnGlow 2.5s infinite alternate;
+}
+@keyframes btnGlow {
+  0% { opacity: 0.7; }
+  100% { opacity: 1; filter: blur(4px); }
+}
+.btn-particles { z-index: 1; }
+.btn-particle {
+  animation: btnParticle 1.5s infinite;
+}
+.btn-particle:nth-child(2) { animation-delay: 0.6s; }
+.btn-particle:nth-child(3) { animation-delay: 1.2s; }
+@keyframes btnParticle {
+  0%, 100% { opacity: 0.7; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-8px) scale(1.2); }
+}
+
+/* Service Card Ripple Effect */
+.service-item.active .service-ripple {
+  animation: ripplePulse 1.2s linear infinite;
+  background: radial-gradient(circle, rgba(0,212,255,0.18) 0%, transparent 70%);
+}
+@keyframes ripplePulse {
+  0% { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+
+/* Interactive Features */
+.feature-card { transition: all 0.3s; }
+.feature-card:hover { background: rgba(255,255,255,0.12); transform: scale(1.05); }
+
+/* Get Started Container Animation */
+.get-started-container { opacity: 0; transform: translateY(40px); transition: opacity 1s, transform 1s; }
+.get-started-container.loaded { opacity: 1; transform: translateY(0); }
